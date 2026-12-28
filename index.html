@@ -71,6 +71,11 @@ body[data-view]:not([data-view=home]) .logos img{height:44px}body[data-view]:not
 .login{max-width:440px;margin:auto;padding:12px 16px 40px}
 main>section:not([hidden]){animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.roles button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;transition:transform .2s,border-color .25s,box-shadow .25s}
+.roles button:hover{border-color:var(--gold);box-shadow:0 8px 20px rgba(62,39,24,.12)}.roles button:active{transform:scale(.96)}.roles .ib{width:60px;height:60px;border-radius:18px;background:var(--brown2);color:#fff;display:grid;place-items:center;margin-bottom:6px}.roles .ib svg{width:28px;height:28px}.roles b{font-size:17px;font-weight:700}.roles small{font-size:12.5px;color:var(--muted)}
+.tell{display:flex;gap:9px;align-items:flex-start;background:rgba(31,111,208,.1);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:14px}.tell svg{margin-top:2px;flex:none;color:#1F6FD0}
+#gate{position:fixed;inset:0;z-index:1260;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#gate[hidden]{display:none}#gate>div{max-width:400px;text-align:center}#gate .ic{width:76px;height:76px;border-radius:50%;background:#1F6FD0;color:#fff;display:grid;place-items:center;margin:0 auto 18px;animation:pulse2 2s infinite}#gate .ic svg{width:36px;height:36px}#gate p{color:var(--muted);margin:8px 0 20px;line-height:1.8}#gate .act{display:grid;grid-template-columns:1fr;gap:10px}#gate .act .btn{width:100%;min-height:52px}#gate .btn[hidden]{display:none}body.lock{overflow:hidden}body .toast{z-index:1300}
+
 /* ===== عناصر ===== */
 .sec{padding-block:22px}.sec+.sec{border-top:1px solid var(--line)}
 .h{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
@@ -124,7 +129,11 @@ textarea{resize:vertical;min-height:80px}
 .men i{width:10px;height:10px;border-radius:50%;background:#A89A88;flex:none}.men i.c{background:#1F6FD0}.men b{display:block;font-size:13.5px;line-height:1.4}.men small{color:var(--muted);font-size:12px}
 .live{width:100%;margin-top:10px;border:1px solid var(--edge);background:var(--card);border-radius:14px;padding:9px 12px;min-height:58px;display:flex;align-items:center;gap:10px;text-align:right}.live>span:nth-child(2){flex:1}.live b{display:block;font-size:14.5px;line-height:1.4}.live small{color:var(--muted);font-size:12.5px}
 .live i{width:11px;height:11px;border-radius:50%;background:#A89A88;flex:none}.live[aria-checked=true]{border-color:#1F6FD0}.live[aria-checked=true] i{background:#1F6FD0;animation:pulse2 2s infinite}
+.live.yes{border-color:#1F6FD0}.live.yes i{background:#1F6FD0;animation:pulse2 2s infinite}.live.bad{border-color:var(--red)}.live.bad i{background:var(--red)}
 .knob.sm{width:50px;height:30px}.knob.sm::after{width:22px;height:22px;top:4px;right:4px}.live[aria-checked=true] .knob{background:#1F6FD0}.live[aria-checked=true] .knob::after{right:24px}
+#alert{flex-wrap:wrap}#alert p{flex:1 1 0}#alert .mute{flex:1 0 100%;border:0;background:var(--red);color:#fff;border-radius:11px;min-height:46px;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+#snd{display:flex;align-items:center;justify-content:center;gap:8px;width:min(440px,calc(100% - 24px));margin:0 auto 8px;border:0;border-radius:14px;min-height:48px;padding:6px 14px;background:var(--gold);color:#2A1609;font-weight:700;font-size:14px}
+.bellrow{display:flex;gap:10px;align-items:stretch;padding-top:16px;max-width:640px}.bellrow .live{margin:0;flex:1}.bellrow .live>svg{color:var(--link)}.bellrow .live[aria-checked=true]{border-color:var(--ok)}.bellrow .live[aria-checked=true] .knob{background:var(--ok)}.bellrow .btn{flex:none}
 #gone{width:min(440px,calc(100% - 24px));margin:0 auto 8px;background:var(--info-soft);color:var(--info-ink);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:12px;animation:drop .45s}#gone p{flex:1;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}#gone b{font-size:14.5px}#gone .go{border:0;background:var(--card);color:var(--text);border-radius:10px;min-height:44px;padding:4px 18px;font-weight:700}
 .badge.cancelled{background:var(--soft);color:var(--muted);text-decoration:line-through}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .axes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.axes button{border:1px solid var(--edge);background:var(--card);border-radius:99px;min-height:44px;padding:2px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px}.axes button[aria-pressed=true]{background:var(--brown2);border-color:var(--brown2);color:#fff}
@@ -209,6 +218,8 @@ footer{font-size:13px;color:var(--muted);padding-block:16px 28px}
   <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13v-2M12 13V8M17 13v-3"/></symbol>
   <symbol id="i-add" viewBox="0 0 24 24"><path d="M13.500 3H6v18h12V7.500zM13.500 3v4.500H18M12 11v6M9 14h6"/></symbol>
   <symbol id="i-man" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="3.700"/><path d="M4.500 20.500c.6-4.300 3.600-6.500 7.500-6.500s6.900 2.200 7.500 6.500z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4M12 5V3"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 9.500-4.900M18 10.500v6l1.500 2h-15M10 21h4M4 4l16 16"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
   <symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h3l9 4.500v-13L7 10zM19 9.500a4 4 0 0 1 0 5M8 14.500l1 5h2.500l-1-4"/></symbol>
   <symbol id="i-go" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></symbol>
@@ -227,18 +238,24 @@ footer{font-size:13px;color:var(--muted);padding-block:16px 28px}
 </header>
 <nav class="nav" id="nav" aria-label="أقسام النظام"></nav>
 <div id="alert" role="alert" hidden></div>
+<button type="button" id="snd" hidden><svg class="i"><use href="#i-bell"/></svg>اضغط هنا لتفعيل صوت جرس البلاغات الطارئة</button>
 <div id="gone" role="status" hidden></div>
 <div id="notice" class="wrap" hidden></div>
 
 <main>
 <section id="home" hidden>
-  <form class="login" id="login" hidden>
-    <h2 style="margin-bottom:12px">الدخول إلى النظام</h2>
-    <div class="two"><label class="f"><span>الدورية</span><input id="lgN" maxlength="20" autocomplete="off" placeholder="دورية 1" required></label><label class="f"><span>رقم الفرد</span><input id="lgM" maxlength="20" autocomplete="off" placeholder="فرد 2" required></label></div>
-    <label class="f"><span>رمز الدخول</span><input id="lgP" type="password" autocomplete="off" required></label>
-    <p class="err" id="lgE" role="alert" hidden></p>
-    <button class="btn pri big" id="lgB">دخول</button>
-  </form>
+  <div class="login" id="login" hidden>
+    <div id="pick"><h2>الدخول إلى النظام</h2><p class="muted">اختر صفة الدخول</p>
+      <div class="roles"><button type="button" data-role="manager"><span class="ib"><svg class="i"><use href="#i-dash"/></svg></span><b>قائد بالقوة</b><small>الدخول برمز القائد</small></button>
+      <button type="button" data-role="member"><span class="ib"><svg class="i"><use href="#i-man"/></svg></span><b>فرد بالقوة</b><small>رقم الفرد ورمز الدخول</small></button></div></div>
+    <form id="lgF" hidden>
+      <div class="h"><h2 id="lgT"></h2><button type="button" class="btn sm" id="lgX">تغيير الصفة</button></div>
+      <label class="f" id="lgMw"><span>رقم الفرد</span><input id="lgM" maxlength="12" inputmode="numeric" autocomplete="off" placeholder="مثال: 12"></label>
+      <label class="f"><span>رمز الدخول</span><input id="lgP" type="password" autocomplete="off" required></label>
+      <p class="tell" id="lgI"><svg class="i"><use href="#i-pin"/></svg><span>الموقع إلزامي. يظهر موقعك للقيادة طوال الوردية، ويتوقف عند خروجك أو انتهاء الوردية.</span></p>
+      <p class="err" id="lgE" role="alert" hidden></p>
+      <button class="btn pri big" id="lgB">دخول</button></form>
+  </div>
   <div class="tiles wrap" id="tiles"></div>
 </section>
 
@@ -247,7 +264,7 @@ footer{font-size:13px;color:var(--muted);padding-block:16px 28px}
     <div class="cols"><div>
       <div class="gps"><select id="myAxis" aria-label="المحور الحالي"></select><button type="button" class="btn" id="gpsB"><svg class="i"><use href="#i-pin"/></svg>حدد موقعي</button></div>
       <p class="muted" id="gpsS" aria-live="polite" style="margin-top:6px"></p>
-      <button type="button" class="live" id="live" role="switch"><i></i><span><b>مشاركة موقعي مع القيادة</b><small id="liveS"></small></span><span class="knob sm" aria-hidden="true"></span></button></div>
+<div class="live" id="live" role="status"><i></i><span><b id="liveT"></b><small id="liveS"></small></span></div></div>
       <button type="button" class="cover" id="cover" role="switch"><span><b id="covT"></b><small id="covS"></small></span><span class="knob" aria-hidden="true"></span></button></div>
   </div>
   <div class="duo" id="duo" role="tablist" aria-label="قسم البلاغات">
@@ -280,6 +297,7 @@ footer{font-size:13px;color:var(--muted);padding-block:16px 28px}
 
 <section id="cmd" class="wrap" hidden>
   <div class="kpis" id="kpis"></div>
+  <div class="bellrow"><button type="button" class="live" id="bell" role="switch"><svg class="i"><use href="#i-bell"/></svg><span><b>جرس البلاغات الطارئة</b><small id="bellS"></small></span><span class="knob sm" aria-hidden="true"></span></button><button type="button" class="btn" id="bellTry">تجربة الصوت</button></div>
   <div class="sec" id="secTbl"><div class="h"><h2>إدارة البلاغات</h2><span class="muted num" id="tblN"></span></div>
     <div class="filters"><label class="f"><span>نوع الحالة</span><select id="fT"></select></label><label class="f"><span>المحور</span><select id="fA"></select></label><label class="f"><span>الحالة</span><select id="fS"><option value="">الكل</option><option value="open">غير مغلق</option><option value="new">جديد</option><option value="taken">تمت المباشرة</option><option value="closed">مغلق</option><option value="cancelled">ملغى</option></select></label></div>
     <table id="tbl"><thead><tr><th>الرقم والوقت</th><th>نوع الحالة</th><th>المحور</th><th>الملاحظة</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="rows"></tbody></table>
@@ -299,6 +317,7 @@ footer{font-size:13px;color:var(--muted);padding-block:16px 28px}
 </main>
 <footer class="wrap" id="foot"></footer>
 
+<div id="gate" role="alertdialog" aria-labelledby="gateT" hidden><div><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><h2 id="gateT"></h2><p id="gateS"></p><div class="act"><button type="button" class="btn pri big" id="gateB"></button><button type="button" class="btn red" id="gateU">تسجيل بلاغ طارئ</button><button type="button" class="btn" id="gateO">خروج</button></div></div></div>
 <dialog id="dlg" aria-labelledby="dlgT"><form id="form">
   <div class="h"><h2 id="dlgT">تسجيل بلاغ</h2><button type="button" class="x" data-close aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div>
   <p class="warn" id="dlgW">أبلغ أولاً عبر وسيلة الاتصال المعتمدة. هذا التسجيل للتوثيق ولا يصل إلى غرفة العمليات.</p>
@@ -398,7 +417,7 @@ function putLoc(m, dev, by, l, now) {
 /* ===== الواجهة ===== */
 const EP = /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test((window.RASED || {}).endpoint || '') ? window.RASED.endpoint : '';
 const GKEY = /^[\w-]{20,80}$/.test((window.RASED || {}).mapsKey || '') ? window.RASED.mapsKey : '';
-const KEY = 'rased-hazem-v3' + (EP ? '-shared' : ''), MIN = 60000, KAABA = {lat:21.4225, lng:39.8262}, ZONE = 5;
+const KEY = 'rased-hazem-v4' + (EP ? '-shared' : ''), MIN = 60000, KAABA = {lat:21.4225, lng:39.8262}, ZONE = 5;
 const ST = {new:'جديد', taken:'تمت المباشرة', closed:'مغلق', cancelled:'ملغى'}, live = r => r.status === 'new' || r.status === 'taken', SH = ['الصباحية','المسائية','الليلية'];
 const HEAT = [{min:5,c:'#D93025',r:96,t:'5 فأكثر'},{min:3,c:'#F0642D',r:80,t:'3 – 4'},{min:2,c:'#F29900',r:66,t:'بلاغان'},{min:1,c:'#F5D76E',r:52,t:'بلاغ واحد'}];
 const $ = id => document.getElementById(id);
@@ -428,17 +447,17 @@ const badge = s => `<span class="badge ${s}">${ST[s]}</span>`, tag = t => `<span
 
 function demo() {
   const s = emptyState(), t = Date.now();
-  [[168,'moto','north','دورية 4','دراجة تسير في ممر المشاة، تم إخراجها',3,11],[141,'decency','ajyad','دورية 2','تنبيه وتوجيه في الموقع',2,6],[117,'suspect','station','دورية 3','اشتباه في نشل، سُلّمت الحالة للجهة المختصة',5,19],
-   [96,'moto','shubaika','دورية 3','توصيل غير نظامي عند مدخل الفندق',4,9],[63,'decency','north','دورية 1','',3,7],[41,'moto','misfalah','دورية 5','وقوف دراجات على الرصيف',6,0],[22,'suspect','ajyad','دورية 2','جارٍ التحقق من الهوية',0,0],[8,'urgent','north','دورية 4','حالة إغماء وسط الحشود، تم طلب الإسعاف',0,0]]
+  [[168,'moto','north','فرد 41','دراجة تسير في ممر المشاة، تم إخراجها',3,11],[141,'decency','ajyad','فرد 21','تنبيه وتوجيه في الموقع',2,6],[117,'suspect','station','فرد 31','اشتباه في نشل، سُلّمت الحالة للجهة المختصة',5,19],
+   [96,'moto','shubaika','فرد 31','توصيل غير نظامي عند مدخل الفندق',4,9],[63,'decency','north','فرد 11','',3,7],[41,'moto','misfalah','فرد 51','وقوف دراجات على الرصيف',6,0],[22,'suspect','ajyad','فرد 21','جارٍ التحقق من الهوية',0,0],[8,'urgent','north','فرد 41','حالة إغماء وسط الحشود، تم طلب الإسعاف',0,0]]
   .forEach(([ago,type,axis,by,note,tk,cl], i) => { const u = 'demo' + i, at = t - ago*MIN; applyOp(s, {op:'add',uid:u,type,axis,by,note,at}, 'manager', t);
     if (tk) applyOp(s, {op:'take',uid:u,by,at:at+tk*MIN}, 'manager', t); if (cl) applyOp(s, {op:'close',uid:u,at:at+cl*MIN}, 'manager', t); });
-  s.cover = {'دورية 2':{axis:'ajyad',at:t}, 'دورية 3':{axis:'shubaika',at:t}}; return s;
+  s.cover = {'فرد 21':{axis:'ajyad',at:t}, 'فرد 31':{axis:'shubaika',at:t}}; return s;
 }
 let noStore = false;
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({base, outbox, rev, me})); noStore = false; } catch (e) { noStore = true; } };
 const rebuild = () => { db = JSON.parse(JSON.stringify(base)); outbox.forEach(o => applyOp(db, o, me ? me.role : '', now())); };
 function load() {
-  me = EP ? null : {name:'دورية 1، فرد 1', role:'manager', axis:'north', dev:uid('d')};
+  me = EP ? null : {name:'القائد', role:'manager', axis:'north', dev:uid('d')};
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.base && d.base.reports && d.base.cfg && d.base.cfg.axes) { base = d.base; outbox = d.outbox || []; rev = d.rev || ''; if (d.me) me = d.me; } } catch (e) {}
   if (!base) base = EP ? emptyState() : demo();
   if (me) { me.dev = me.dev || uid('d'); me.seen = me.seen || []; me.live = false; }
@@ -479,11 +498,35 @@ function take(r, sent) {
   if (u) m = `بلاغ طارئ جديد في ${axN(u.axis)}`; else if (kill.length && !boss) m = `ألغى القائد البلاغ رقم ${kill[0].no}`;
   else if (boss && add.length) m = `بلاغ جديد: ${tyN(add[0].type)}، ${axN(add[0].axis)}`; else if (boss && got.length) m = `${got[0].takenBy} يباشر البلاغ رقم ${got[0].no}`;
   else if (db.cfg.notice.at > oldN && db.cfg.notice.text && !boss) m = 'وصل توجيه جديد من القائد';
-  if (m) { ping(); toast(m); }
+  if (m) { if (!(u && ringing().length)) ping(); toast(m); }
 }
-let ac; addEventListener('pointerdown', () => { try { ac = ac || new AudioContext(); ac.resume(); } catch (e) {} }, {once:true});
+let ac;
+const soundOk = () => !!ac && ac.state === 'running';
+function unlock() { try { ac = ac || new AudioContext(); if (ac.state !== 'running') ac.resume().then(renderSound, () => {}); } catch (e) {} setTimeout(renderSound, 250); }
+['pointerdown','keydown'].forEach(t => addEventListener(t, unlock, true));
+/* ===== جرس البلاغ الطارئ: للقيادة فقط ===== */
+let bellT = null;
+const bellOn = () => me && me.role === 'manager' && me.bell !== false;
+// البلاغات التي يرن لها الجرس: طارئة، لم تُباشر، ولم يوقفها القائد، وعمرها أقل من نصف ساعة
+const ringing = () => !bellOn() ? [] : reps().filter(r => r.type === 'urgent' && r.status === 'new' && now() - r.at < 18e5 && !(me.hush || []).includes(r.uid) && (EP ? r.by !== me.name : !r.uid.startsWith('demo')));
+function strike(t, f, v) { [[1,1,1.5],[2,.55,1],[2.76,.38,.7],[5.4,.2,.35]].forEach(([m, g, d]) => { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = f*m; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(v*g, t + .004); a.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d + .05); }); }
+function bell() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; if (navigator.vibrate) navigator.vibrate([250,120,250,120,250]); if (soundOk()) for (let i = 0; i < 6; i++) strike(ac.currentTime + .02 + i*.24, i % 2 ? 740 : 930, .32); } catch (e) {} }
+function bellCheck() {
+  const on = ringing().length > 0;
+  if (on && !bellT) { bell(); bellT = setInterval(() => ringing().length ? bell() : bellCheck(), 2600); }
+  if (!on && bellT) { clearInterval(bellT); bellT = null; try { if (navigator.vibrate) navigator.vibrate(0); if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {} }
+  document.title = on ? '🔔 بلاغ طارئ' : TITLE;
+}
+const TITLE = document.title;
+function hush() { const l = ringing().map(r => r.uid); if (l.length) { me.hush = (me.hush || []).concat(l).slice(-60); persist(); } bellCheck(); topSig = ''; }
+function renderSound() { const need = bellOn() && !soundOk(); $('snd').hidden = !need; const sw = $('bell'); if (me && sw) { sw.setAttribute('aria-checked', bellOn()); $('bellS').textContent = !bellOn() ? 'متوقف، ولن يصدر صوت مع البلاغ الطارئ' : need ? 'اضغط أي مكان في الشاشة لتفعيل الصوت' : 'مفعّل. أبقِ الصفحة مفتوحة ليصلك الصوت'; } }
+let wl = null;
+const stayOn = async () => { try { if (bellOn() && !document.hidden && navigator.wakeLock) { if (!wl || wl.released) wl = await navigator.wakeLock.request('screen'); } else if (wl) { await wl.release(); wl = null; } } catch (e) {} };
+document.addEventListener('visibilitychange', stayOn);
+$('bell').onclick = () => { me.bell = !bellOn(); persist(); stayOn(); render(); toast(bellOn() ? 'الجرس مفعّل' : 'أُوقف جرس البلاغات الطارئة'); };
+$('bellTry').onclick = () => { unlock(); setTimeout(() => { bell(); if (!bellT) setTimeout(() => { try { if (!bellT && navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {} }, 3500); }, 120); };
 function ping() { try { navigator.vibrate && navigator.vibrate([200,100,200]); if (ac) [0,.25].forEach(d => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = .12; o.connect(g).connect(ac.destination); o.start(ac.currentTime + d); o.stop(ac.currentTime + d + .15); }); } catch (e) {} }
-function logout(msg) { stopLive(true); me = null; locs = {}; rev = ''; base = emptyState(); outbox = []; rebuild(); persist(); view = 'home'; $('lgP').value = ''; $('lgE').hidden = !msg; $('lgE').textContent = msg || ''; document.querySelectorAll('dialog[open]').forEach(d => d.close()); render(); }
+function logout(msg) { stopLive(); gps = ''; liveShift = ''; fix = null; me = null; renderGate(); bellCheck(); renderSound(); stayOn(); locs = {}; rev = ''; base = emptyState(); outbox = []; rebuild(); persist(); view = 'home'; $('lgP').value = ''; pickRole(''); if (msg) toast(msg); document.querySelectorAll('dialog[open]').forEach(d => d.close()); render(); }
 
 /* ===== العرض ===== */
 const VIEWS = {home:['الرئيسية','home'], field:['الميدان','radio'], map:['الخريطة','map'], cmd:['القيادة','dash']};
@@ -496,7 +539,7 @@ function render() {
   $('foot').textContent = EP ? 'نسخة تجريبية مشتركة. لا تُسجَّل فيها بيانات حقيقية قبل اعتماد الجهة.' : 'نسخة عرض ببيانات تجريبية، والبيانات محفوظة على هذا الجهاز فقط.';
   renderNet(); if (!me) { $('alert').hidden = $('notice').hidden = $('gone').hidden = true; topSig = ''; return; }
   options(); if (!has(db.cfg.axes, sel)) sel = Object.keys(db.cfg.axes)[0]; if (!has(db.cfg.axes, me.axis)) me.axis = sel;
-  renderTop(); renderGone(); if (view === 'home') renderHome(); if (view === 'field') renderField(); if (view === 'map') renderMap(); if (view === 'cmd') renderCmd();
+  bellCheck(); renderSound(); renderTop(); renderGone(); if (view === 'home') renderHome(); if (view === 'field') renderField(); if (view === 'map') renderMap(); if (view === 'cmd') renderCmd();
 }
 function options() {
   const s = JSON.stringify([db.cfg.axes, db.cfg.types]); if (s === optSig) return; optSig = s;
@@ -515,7 +558,7 @@ function renderTop() {
   const u = reps().filter(r => r.type === 'urgent' && live(r)), r = u.find(x => x.status === 'new') || u[0], n = db.cfg.notice, min = r && tucked === r.uid;
   const cnt = u.length > 1 ? `<span class="cnt num">${u.length}</span>` : '', ic = `<span class="ic">${icon('urgent')}${cnt}</span>`;
   const h = !r ? '' : min ? `<button type="button" data-tuck="-" aria-label="إظهار البلاغ الطارئ">${ic}</button>`
-    : `${ic}<p><b>بلاغ طارئ، ${esc(axN(r.axis))}</b><br>${r.note ? esc(r.note) + '، ' : ''}${r.status === 'taken' ? 'تمت المباشرة، ' : ''}${ago(r.at)}</p><button type="button" class="go" data-show="${esc(r.uid)}">عرض</button><button type="button" class="hide" data-tuck="${esc(r.uid)}" aria-label="تصغير الإشعار">${icon('x')}</button>`;
+    : `${ic}<p><b>بلاغ طارئ، ${esc(axN(r.axis))}</b><br>${r.note ? esc(r.note) + '، ' : ''}${r.status === 'taken' ? 'تمت المباشرة، ' : ''}${ago(r.at)}</p><button type="button" class="go" data-show="${esc(r.uid)}">عرض</button><button type="button" class="hide" data-tuck="${esc(r.uid)}" aria-label="تصغير الإشعار">${icon('x')}</button>${ringing().length ? `<button type="button" class="mute" data-hush>${icon('mute')}إيقاف صوت الجرس</button>` : ''}`;
   const m = n.text ? `${icon('horn')}<p><b>توجيه القائد:</b> ${esc(n.text)}</p>` : '';
   $('alert').hidden = !h; $('alert').classList.toggle('min', !!min); $('notice').hidden = !m;
   if (h + '|' + m !== topSig) { topSig = h + '|' + m; $('alert').innerHTML = h; $('notice').innerHTML = m; }
@@ -543,10 +586,10 @@ function renderField() {
   $('shift').textContent = `الوردية ${SH[s]} ${p2(H[s])}:00 – ${p2(H[(s+1)%3])}:00`;
   if (document.activeElement !== $('myAxis')) $('myAxis').value = me.axis;
   if (!$('gpsB').classList.contains('busy')) $('gpsS').textContent = fix ? `حُدد موقعك الساعة ${hm(new Date(fix.t))}، الدقة ${fix.acc} م` : 'اختر المحور، أو حدد موقعك تلقائياً';
-  $('live').setAttribute('aria-checked', !!me.live); $('liveS').textContent = !me.live ? 'متوقفة، ولا يظهر موقعك لأحد' : pos ? 'موقعك ظاهر للقيادة. أبقِ الصفحة مفتوحة' : 'جارٍ تحديد الموقع';
+  const lost = lostPos(), vague = fix && fix.acc > 200; $('live').hidden = !mustShare(); $('live').className = 'live ' + (lost ? 'bad' : 'yes'); $('liveT').textContent = lost ? 'انقطع تحديث موقعك' : 'موقعك ظاهر للقيادة'; $('liveS').textContent = lost ? 'تأكد من خدمات الموقع وانتقل إلى مكان مكشوف' : vague ? 'الموقع غير دقيق. فعّل «الموقع الدقيق» للمتصفح من إعدادات الجوال' : 'إلزامي طوال الوردية. أبقِ الصفحة مفتوحة';
   $('cover').setAttribute('aria-checked', !!c); $('covT').textContent = c ? 'تم التغطية' : 'لم تتم التغطية'; $('covS').textContent = c ? `${me.name}، ${axN(c)}` : 'اضغط عند وصولك إلى المحور';
   const w = reps().filter(r => r.status === 'new').sort((a, b) => (b.type === 'urgent') - (a.type === 'urgent') || a.at - b.at), k = shiftKey(now()), m = reps().filter(r => (r.by === me.name || r.takenBy === me.name) && shiftKey(r.at) === k);
-  $('waitN').textContent = w.length; $('waitN').hidden = !w.length; $('waitS').textContent = w.length ? 'بلاغات موجودة تنتظر دورية' : 'لا يوجد بلاغ ينتظر'; $('wait').innerHTML = w.map(r => item(r, true)).join('') || '<li class="empty">لا توجد بلاغات تنتظر المباشرة.</li>';
+  $('waitN').textContent = w.length; $('waitN').hidden = !w.length; $('waitS').textContent = w.length ? 'بلاغات موجودة تنتظر المباشرة' : 'لا يوجد بلاغ ينتظر'; $('wait').innerHTML = w.map(r => item(r, true)).join('') || '<li class="empty">لا توجد بلاغات تنتظر المباشرة.</li>';
   $('mine').innerHTML = m.slice(0, 20).map(r => item(r)).join('') || '<li class="empty">لم تسجّل أي بلاغ في هذه الوردية.</li>';
 }
 function stats(l) {
@@ -571,10 +614,10 @@ const countOf = a => Object.values(db.reports).filter(r => r.axis === a && live(
 function crew() {
   const l = Object.keys(locs).map(id => ({id, ...locs[id]}));
   if (EP && me.live && pos && !l.some(p => p.id === me.dev)) l.push({id:me.dev, by:me.name, lat:pos.lat, lng:pos.lng, acc:pos.acc, at:pos.t + skew});
-  if (!EP) { const t = Date.now()/9000; [['دورية 2، فرد 1','ajyad',0],['دورية 2، فرد 2','ajyad',2.1],['دورية 3، فرد 1','shubaika',4],['دورية 4، فرد 3','north',1]].forEach(([by, a, f], i) => { const x = db.cfg.axes[a]; if (x) l.push({id:'demo' + i, by, lat:x.lat + .0007*Math.sin(t + f*2), lng:x.lng + .0008*Math.cos(t*.8 + f), acc:9, at:Date.now() - i*14000}); }); }
+  if (!EP) { const t = Date.now()/9000; [['فرد 21','ajyad',0],['فرد 22','ajyad',2.1],['فرد 31','shubaika',4],['فرد 43','north',1]].forEach(([by, a, f], i) => { const x = db.cfg.axes[a]; if (x) l.push({id:'demo' + i, by, lat:x.lat + .0007*Math.sin(t + f*2), lng:x.lng + .0008*Math.cos(t*.8 + f), acc:9, at:Date.now() - i*14000}); }); }
   return l.sort((a, b) => a.by.localeCompare(b.by, 'ar'));
 }
-const stale = p => now() - p.at > 120000, short = n => n.replace(/دورية\s*/, 'د').replace(/،?\s*فرد\s*/, '-').slice(0, 9);
+const stale = p => now() - p.at > 120000, short = n => n.slice(0, 12);
 /* كل ما يظهر على الخريطة في قائمة واحدة، تستخدمها خرائط Google والقمر الصناعي */
 function pins() {
   const o = [];
@@ -633,7 +676,7 @@ function renderMap() {
   $('axes').innerHTML = Object.keys(db.cfg.axes).map(k => `<button type="button" data-axis="${esc(k)}" aria-pressed="${k === sel}"><i class="${coverBy(k).length ? 'c' : ''}"></i>${esc(axN(k))}</button>`).join('');
   const C = crew(), boss = me.role === 'manager';
   $('legend').innerHTML = box === 'google' ? '<span>هذه خريطة عرض تُظهر موقعاً واحداً. أضف مفتاح خرائط Google في ملف config.js لتظهر البلاغات والأفراد عليها</span>' : '<span><i style="background:#1F6FD0"></i>فرد</span><span><i style="background:#8D7760"></i>فرد انقطع تحديثه</span><span><i style="border:3px solid #2F9E4F"></i>محور مغطى</span><span><i style="border:3px solid #B8261B"></i>غير مغطى</span><span><i style="background:#D93025"></i>بلاغ طارئ</span><span><i style="background:#D98200"></i>بلاغ</span>' + (mode === 'plan' ? '<span>مخطط تقريبي</span>' : '');
-  $('crew').hidden = !boss; if (boss) $('crew').innerHTML = `<div class="h" style="margin-top:8px"><h2>الأفراد في الميدان</h2><span class="muted num">${C.length || ''}</span></div>${C.length ? `<ul class="men">${C.map(p => `<li><button type="button" data-loc="${esc(p.id)}" aria-pressed="${picked === 'p:' + p.id}"><i class="${stale(p) ? '' : 'c'}"></i><span><b>${esc(p.by)}</b><small>${ago(p.at)}</small></span></button></li>`).join('')}</ul>` : '<p class="empty">لا يوجد فرد يشارك موقعه الآن. يشغّلها كل فرد من شاشة الميدان.</p>'}`;
+  $('crew').hidden = !boss; if (boss) $('crew').innerHTML = `<div class="h" style="margin-top:8px"><h2>الأفراد في الميدان</h2><span class="muted num">${C.length || ''}</span></div>${C.length ? `<ul class="men">${C.map(p => `<li><button type="button" data-loc="${esc(p.id)}" aria-pressed="${picked === 'p:' + p.id}"><i class="${stale(p) ? '' : 'c'}"></i><span><b>${esc(p.by)}</b><small>${ago(p.at)}</small></span></button></li>`).join('')}</ul>` : '<p class="empty">لا يوجد فرد داخل النظام الآن. يظهر موقع الفرد هنا تلقائياً عند دخوله.</p>'}`;
   const list = reps().filter(r => r.axis === sel && live(r)), cov = coverBy(sel), A = db.cfg.axes[sel];
   $('axisCard').innerHTML = `<div class="h"><h2>${esc(A.name)}</h2><span class="badge ${cov.length ? 'ok' : 'no'}">${cov.length ? 'مغطى' : 'غير مغطى'}</span></div>${cov.length ? `<p class="muted">سجّل التغطية: ${cov.map(esc).join(' | ')}</p>` : ''}<div class="act">${link(gmap(A), 'فتح في Google Maps')}${link(gdir(A), 'الاتجاهات', 'go')}</div><ul class="list">${list.map(r => item(r, true)).join('') || '<li class="empty">لا توجد بلاغات مفتوحة في هذا المحور.</li>'}</ul>`;
   info();
@@ -686,26 +729,45 @@ $('cover').onclick = toggleCover;
 function setAxis(a) { const c = myCover(); me.axis = a; persist(); if (c && c !== a) { act({op:'cover', on:false}); return '. أُلغيت تغطية المحور السابق'; } render(); return ''; }
 $('myAxis').onchange = () => { const a = $('myAxis').value; $('myAxis').blur(); fix = null; toast('المحور: ' + axN(a) + setAxis(a)); };
 function locate(ok, no) { if (!navigator.geolocation) return no('المتصفح لا يدعم تحديد الموقع'); navigator.geolocation.getCurrentPosition(p => ok({lat:p.coords.latitude, lng:p.coords.longitude, acc:Math.round(p.coords.accuracy), t:Date.now()}), e => no(e.code === 1 ? 'لم يُسمح بالوصول إلى الموقع. فعّله من إعدادات المتصفح' : 'تعذر تحديد الموقع. حاول في مكان مكشوف'), {enableHighAccuracy:true, timeout:15000, maximumAge:0}); }
-/* مشاركة الموقع: يشغّلها الفرد بنفسه، وتتوقف عند الإيقاف أو نهاية الوردية أو إغلاق الصفحة */
-let watch = null, lock_ = null, liveShift = '';
-function stopLive(quiet) { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; pos = null; if (lock_) { lock_.release().catch(() => {}); lock_ = null; } if (me && me.live) { me.live = false; posDirty = true; if (!EP) delete locs[me.dev]; if (!quiet) { render(); sync(); } } }
-const awake = async () => { try { if (navigator.wakeLock && me && me.live && !document.hidden) lock_ = await navigator.wakeLock.request('screen'); } catch (e) {} };
-document.addEventListener('visibilitychange', awake);
-$('live').onclick = () => {
-  if (me.live) { stopLive(); return toast('أُوقفت مشاركة موقعك'); }
-  if (!navigator.geolocation) return toast('المتصفح لا يدعم تحديد الموقع');
-  me.live = true; liveShift = shiftKey(now()); awake(); renderField();
-  watch = navigator.geolocation.watchPosition(p => {
-    const n = {lat:p.coords.latitude, lng:p.coords.longitude, acc:Math.round(p.coords.accuracy), t:Date.now()}; if (!me || !me.live) return;
-    const far = !pos || km(pos, n) > .012, first = !pos; fix = n;
-    if (far || Date.now() - sentPos > 45000) { pos = n; if (EP) { posDirty = true; if (first || Date.now() - sentPos > 10000) sync(); } else { putLoc(locs, me.dev, me.name, {...n, at:n.t}, Date.now()); if (view === 'map') renderMap(); } }
-    if (view === 'field') renderField();
-  }, e => { if (e.code === 1) { stopLive(); toast('لم يُسمح بالوصول إلى الموقع. فعّله من إعدادات المتصفح'); } }, {enableHighAccuracy:true, maximumAge:5000, timeout:30000});
-};
+/* الموقع إلزامي للفرد: يبدأ مع الدخول، ويتوقف عند الخروج أو نهاية الوردية */
+let watch = null, lock_ = null, liveShift = '', gps = ''; // gps: '' ينتظر، ok، denied، error، shift
+const mustShare = () => !!(EP && me && me.role === 'member');
+function stopLive() { if (watch !== null) navigator.geolocation.clearWatch(watch); watch = null; pos = null; if (lock_) { lock_.release().catch(() => {}); lock_ = null; } if (me && me.live) { me.live = false; posDirty = true; } }
+const awake = async () => { try { if (navigator.wakeLock && me && me.live && !document.hidden && (!lock_ || lock_.released)) lock_ = await navigator.wakeLock.request('screen'); } catch (e) {} };
+const lostPos = () => gps !== 'ok' || !fix || Date.now() - fix.t > 90000;
+function onPos(p) {
+  if (!me || !me.live) return;
+  const n = {lat:p.coords.latitude, lng:p.coords.longitude, acc:Math.round(p.coords.accuracy), t:Date.now()}, far = !pos || km(pos, n) > .012, first = !pos; fix = n; gps = 'ok';
+  if (far || Date.now() - sentPos > 35000) { pos = n; posDirty = true; if (first || Date.now() - sentPos > 10000) sync(); }
+  renderGate(); if (view === 'field') renderField();
+}
+function onPosErr(e) { if (!me || !me.live) return; if (e.code === 1) { pos = null; gps = 'denied'; posDirty = true; sync(); } else if (lostPos()) gps = 'error'; renderGate(); if (view === 'field') renderField(); }
+function startLive() {
+  if (!mustShare()) return; if (!navigator.geolocation) { gps = 'denied'; return renderGate(); }
+  if (watch !== null) navigator.geolocation.clearWatch(watch);
+  me.live = true; liveShift = liveShift || shiftKey(now()); if (gps !== 'ok') gps = ''; awake(); renderGate();
+  watch = navigator.geolocation.watchPosition(onPos, onPosErr, {enableHighAccuracy:true, maximumAge:5000, timeout:30000});
+}
+// تحديث دوري حتى لو كان الفرد واقفاً، وإعادة تشغيل عند الرجوع للصفحة
+const beat = () => { if (mustShare() && me.live && gps !== 'denied' && !document.hidden && Date.now() - sentPos > 25000) navigator.geolocation.getCurrentPosition(onPos, onPosErr, {enableHighAccuracy:true, maximumAge:20000, timeout:20000}); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && mustShare() && gps !== 'shift') startLive(); });
+function renderGate() {
+  const g = mustShare() && gps !== 'ok' && !(fix && gps !== 'denied' && gps !== 'shift'); $('gate').hidden = !g; document.body.classList.toggle('lock', g); if (!g) return;
+  const [t, d, b] = {'':['جارٍ تحديد موقعك','اضغط «سماح» إذا طلب المتصفح الوصول إلى الموقع. لا يمكن استخدام النظام بدون الموقع.',''],
+    denied:['الموقع إلزامي','لم يُسمح بالوصول إلى موقعك. في الآيفون: الإعدادات، ثم الخصوصية والأمن، ثم خدمات الموقع، ثم مواقع Safari، واختر «أثناء استخدام التطبيق» وفعّل «الموقع الدقيق». بعدها ارجع واضغط الزر.','سمحت بالموقع، تابع'],
+    error:['تعذر تحديد الموقع','تأكد من تشغيل خدمات الموقع، وانتقل إلى مكان مكشوف ثم حاول مرة ثانية.','حاول مجدداً'],
+    shift:['انتهت الوردية','توقف إرسال موقعك. للاستمرار في الوردية الجديدة اضغط متابعة، أو اخرج من النظام.','متابعة في الوردية الجديدة']}[gps];
+  $('gateT').textContent = t; $('gateS').textContent = d; $('gateB').textContent = b; $('gateB').hidden = !b; $('gateU').hidden = gps === 'shift';
+}
+$('gateB').onclick = () => { gps = ''; liveShift = ''; startLive(); };
+$('gateU').onclick = () => open('urgent');
+$('gateO').onclick = () => leave();
+function leave() { if (outbox.length) return toast('لديك تغييرات لم تُرسل بعد. انتظر الاتصال ثم اخرج'); if (me.role === 'member') call({pin:me.pin, rev, ops:[], dev:me.dev, name:me.name, loc:null}).catch(() => {}); logout(); }
 $('gpsB').onclick = () => { const b = $('gpsB'); if (b.classList.contains('busy')) return; b.classList.add('busy'); $('gpsS').textContent = 'جارٍ تحديد الموقع';
   locate(p => { b.classList.remove('busy'); if (!me) return; const A = db.cfg.axes, n = Object.keys(A).sort((x, y) => km(p, A[x]) - km(p, A[y]))[0], d = km(p, A[n]); if (d > ZONE) { renderField(); return toast(`أقرب محور يبعد ${d.toFixed(1)} كم. اختر المحور من القائمة`); } fix = p; toast(`أقرب محور: ${axN(n)}` + setAxis(n)); }, m => { b.classList.remove('busy'); renderField(); toast(m); }); };
 document.addEventListener('click', e => { const q = s => e.target.closest(s); let b;
-  if (b = q('[data-tuck]')) { tucked = b.dataset.tuck; topSig = ''; return renderTop(); }
+  if (b = q('[data-hush]')) { hush(); return renderTop(); }
+  if (b = q('[data-tuck]')) { hush(); tucked = b.dataset.tuck; topSig = ''; return renderTop(); }
   if (b = q('.nav [data-view]')) return go(b.dataset.view);
   if (b = q('[data-new]')) return open(b.dataset.new);
   if (b = q('[data-axis]')) { sel = b.dataset.axis; target = null; picked = ''; renderMap(); const m = cur(); if (m) m.go(db.cfg.axes[sel]); return; }
@@ -715,16 +777,23 @@ document.addEventListener('click', e => { const q = s => e.target.closest(s); le
   if (b = q('[data-kill]')) { const r = db.reports[b.dataset.kill]; if (!r) return; killId = r.uid; $('cR').value = ''; $('dlgCP').textContent = `رقم ${r.no}، ${tyN(r.type)}، ${axN(r.axis)}. يصل الإلغاء إلى جميع الأفراد.`; return $('dlgC').showModal(); }
   if (b = q('[data-loc]')) { const p = crew().find(x => x.id === b.dataset.loc); if (p) { pickPin('p:' + p.id); focusOn(p, 18); } return; }
   if (b = q('[data-shut]')) { const u = b.dataset.shut; act({op:'close', uid:u}); return toast('أُغلق البلاغ', () => act({op:'reopen', uid:u})); }
-  if (b = q('[data-show]')) { const r = db.reports[b.dataset.show]; if (!r) return; if (has(db.cfg.axes, r.axis)) sel = r.axis; target = r.lat != null ? r : null; picked = target ? 'r:' + r.uid : ''; const p = target || db.cfg.axes[sel]; if (mode === 'plan') mode = 'sat'; go('map'); const m = cur(); if (m) m.go(p, target ? 18 : 17); return; }
+  if (b = q('[data-show]')) { hush(); const r = db.reports[b.dataset.show]; if (!r) return; if (has(db.cfg.axes, r.axis)) sel = r.axis; target = r.lat != null ? r : null; picked = target ? 'r:' + r.uid : ''; const p = target || db.cfg.axes[sel]; if (mode === 'plan') mode = 'sat'; go('map'); const m = cur(); if (m) m.go(p, target ? 18 : 17); return; }
   if (b = q('[data-go]')) { const k = b.dataset.go; if (k === 'cover') return toggleCover(); if (k === 'google') { mode = 'google'; return go('map'); } if (k === 'map') { if (mode === 'google' && !GKEY) mode = 'sat'; return go('map'); } if (k === 'cmd') return go('cmd'); if (k === 'set' || k === 'rep') { go('cmd'); return $(k === 'set' ? 'secSet' : 'secRep').scrollIntoView(); } setTab(k === 'wait' ? 'wait' : 'new'); go('field'); $('duo').scrollIntoView({block:'start'}); }
 });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 ['fT','fA','fS'].forEach(i => $(i).onchange = renderCmd);
-$('net').onclick = () => { $('netB').innerHTML = EP ? `<p><b>${esc(me.name)}</b>، ${me.role === 'manager' ? 'مدير' : 'فرد ميداني'}</p><p class="muted">${lastSync ? 'آخر تحديث: ' + hm(new Date(lastSync)) : 'لم يكتمل الاتصال بعد'}${outbox.length ? `. بانتظار الإرسال: ${outbox.length}` : ''}</p><div class="act" style="margin-top:14px"><button type="button" class="btn pri" id="nS">تحديث الآن</button><button type="button" class="btn" id="nO">خروج</button></div>` : '<p>هذه نسخة عرض على جهاز واحد. لربط الأجهزة ضع رابط سكربت Google في ملف config.js.</p>'; if (EP) { $('nS').onclick = () => { $('dlgN').close(); sync(); }; $('nO').onclick = () => { if (outbox.length) return toast('لديك تغييرات لم تُرسل بعد. انتظر الاتصال ثم اخرج'); if (me.live) { const x = {pin:me.pin, rev, ops:[], dev:me.dev, name:me.name, loc:null}; call(x).catch(() => {}); } logout(); }; } $('dlgN').showModal(); };
-$('login').onsubmit = async e => { e.preventDefault(); const b = $('lgB'); if (b.disabled) return; const n = txt($('lgN').value, 20) && txt($('lgM').value, 20) ? txt($('lgN').value, 20) + '، ' + txt($('lgM').value, 20) : '', pin = $('lgP').value.trim(); if (!n || !pin) return; b.disabled = true; b.textContent = 'جارٍ الدخول'; $('lgE').hidden = true;
-  try { const r = await call({pin, ops:[]}); if (r.ok) { me = {name:n, pin, dev:uid('d'), seen:[], role:r.role, axis:Object.keys(r.state.cfg.axes)[0]}; rev = ''; online = true; lastSync = Date.now(); locs = cleanLocs(r.locs || {}, r.now); take(r); persist(); render(); scrollTo(0, 0); } else throw r.error; }
-  catch (x) { $('lgE').textContent = {pin:'رمز الدخول غير صحيح', setup:'لم يُضبط الرمزان في سكربت Google. يجب أن يكونا مختلفين وكل واحد 6 خانات أو أكثر', wait:'محاولات كثيرة. انتظر 5 دقائق ثم حاول'}[x] || 'تعذر الاتصال. تحقق من الإنترنت وحاول مجدداً'; $('lgE').hidden = false; }
-  b.disabled = false; b.textContent = 'دخول'; };
+$('net').onclick = () => { $('netB').innerHTML = EP ? `<p><b>${esc(me.name)}</b>، ${me.role === 'manager' ? 'قائد بالقوة' : 'فرد بالقوة'}</p><p class="muted">${lastSync ? 'آخر تحديث: ' + hm(new Date(lastSync)) : 'لم يكتمل الاتصال بعد'}${outbox.length ? `. بانتظار الإرسال: ${outbox.length}` : ''}</p><div class="act" style="margin-top:14px"><button type="button" class="btn pri" id="nS">تحديث الآن</button><button type="button" class="btn" id="nO">خروج</button></div>` : '<p>هذه نسخة عرض على جهاز واحد. لربط الأجهزة ضع رابط سكربت Google في ملف config.js.</p>'; if (EP) { $('nS').onclick = () => { $('dlgN').close(); sync(); }; $('nO').onclick = () => { $('dlgN').close(); leave(); }; } $('dlgN').showModal(); };
+let role_ = '';
+const latin = v => v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function pickRole(k) { role_ = k; $('pick').hidden = !!k; $('lgF').hidden = !k; $('lgE').hidden = true; $('lgT').textContent = k === 'manager' ? 'قائد بالقوة' : 'فرد بالقوة'; $('lgMw').hidden = $('lgI').hidden = k !== 'member'; $('lgM').required = k === 'member'; }
+document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { pickRole(b.dataset.role); $(role_ === 'member' ? 'lgM' : 'lgP').focus(); });
+$('lgX').onclick = () => { $('lgP').value = ''; pickRole(''); };
+$('lgF').onsubmit = async e => { e.preventDefault(); const b = $('lgB'), want = role_; if (b.disabled || !want) return;
+  const no = txt(latin($('lgM').value), 12).replace(/^فرد\s*/, ''), pin = latin($('lgP').value.trim()), n = want === 'manager' ? 'القائد' : 'فرد ' + no; if (!pin || (want === 'member' && !no)) return; b.disabled = $('lgX').disabled = true; b.textContent = 'جارٍ الدخول'; $('lgE').hidden = true;
+  try { const r = await call({pin, ops:[]}); if (!r.ok) throw r.error; if (r.role !== want) throw 'role';
+    me = {name:n, pin, dev:uid('d'), seen:[], role:r.role, axis:Object.keys(r.state.cfg.axes)[0]}; rev = ''; online = true; lastSync = Date.now(); locs = cleanLocs(r.locs || {}, r.now); take(r); persist(); startLive(); stayOn(); render(); scrollTo(0, 0); }
+  catch (x) { $('lgE').textContent = {pin:'رمز الدخول غير صحيح', role:want === 'manager' ? 'هذا الرمز ليس رمز القائد' : 'هذا الرمز ليس رمز الأفراد', setup:'لم يُضبط الرمزان في سكربت Google. يجب أن يكونا مختلفين وكل واحد 6 خانات أو أكثر', wait:'محاولات كثيرة. انتظر 5 دقائق ثم حاول'}[x] || 'تعذر الاتصال. تحقق من الإنترنت وحاول مجدداً'; $('lgE').hidden = false; }
+  b.disabled = $('lgX').disabled = false; b.textContent = 'دخول'; };
 
 /* ===== التقارير ===== */
 $('csv').onclick = () => { const all = $('pS').value === 'all', k = shiftKey(now()), l = reps().filter(r => all || shiftKey(r.at) === k), cell = v => { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }, T = t => t ? `${ymd(new Date(t))} ${hm(new Date(t))}` : '';
@@ -744,9 +813,9 @@ addEventListener('beforeprint', buildPrint);
 $('prt').onclick = async () => { buildPrint(); await Promise.all([...$('print').querySelectorAll('img')].map(i => i.decode().catch(() => {}))); print(); };
 
 /* ===== التشغيل ===== */
-load(); render(); if (!EP) setInterval(() => { if (me && view === 'map' && !document.hidden) { const m = cur(); if (m) m.draw(pins()); } }, 1500); if (EP && me) sync();
-if (EP) { setInterval(() => { if (!document.hidden) sync(); }, 5000); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); }); addEventListener('online', sync); }
-setInterval(() => { if (me && me.live && liveShift !== shiftKey(now())) { stopLive(); toast('انتهت الوردية، وتوقفت مشاركة موقعك'); } if (me && !document.hidden) { renderTop(); if (view === 'map') renderMap(); if (view === 'field') renderField(); } }, 30000);
+load(); pickRole(''); render(); stayOn(); startLive(); if (!EP) setInterval(() => { if (me && view === 'map' && !document.hidden) { const m = cur(); if (m) m.draw(pins()); } }, 1500); if (EP && me) sync();
+if (EP) { setInterval(() => { if (!document.hidden || bellOn()) sync(); }, 5000); document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); }); addEventListener('online', sync); }
+setInterval(() => { if (mustShare() && me.live && liveShift !== shiftKey(now())) { stopLive(); gps = 'shift'; renderGate(); sync(); } beat(); if (me && !document.hidden) { renderTop(); if (view === 'map') renderMap(); if (view === 'field') renderField(); } }, 30000);
 
 })();
 </script>
