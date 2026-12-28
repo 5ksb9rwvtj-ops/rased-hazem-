@@ -727,7 +727,7 @@ let killId = '';
 $('cForm').onsubmit = e => { e.preventDefault(); const u = killId; $('dlgC').close(); act({op:'cancel', uid:u, reason:$('cR').value}); toast(EP ? 'أُلغي البلاغ، ويصل للجميع خلال ثوانٍ' : 'أُلغي البلاغ', () => act({op:'reopen', uid:u})); };
 $('cover').onclick = toggleCover;
 function setAxis(a) { const c = myCover(); me.axis = a; persist(); if (c && c !== a) { act({op:'cover', on:false}); return '. أُلغيت تغطية المحور السابق'; } render(); return ''; }
-$('myAxis').onchange = () => { const a = $('myAxis').value; $('myAxis').blur(); fix = null; toast('المحور: ' + axN(a) + setAxis(a)); };
+$('myAxis').onchange = () => { const a = $('myAxis').value; $('myAxis').blur(); if (!mustShare()) fix = null; toast('المحور: ' + axN(a) + setAxis(a)); };
 function locate(ok, no) { if (!navigator.geolocation) return no('المتصفح لا يدعم تحديد الموقع'); navigator.geolocation.getCurrentPosition(p => ok({lat:p.coords.latitude, lng:p.coords.longitude, acc:Math.round(p.coords.accuracy), t:Date.now()}), e => no(e.code === 1 ? 'لم يُسمح بالوصول إلى الموقع. فعّله من إعدادات المتصفح' : 'تعذر تحديد الموقع. حاول في مكان مكشوف'), {enableHighAccuracy:true, timeout:15000, maximumAge:0}); }
 /* الموقع إلزامي للفرد: يبدأ مع الدخول، ويتوقف عند الخروج أو نهاية الوردية */
 let watch = null, lock_ = null, liveShift = '', gps = ''; // gps: '' ينتظر، ok، denied، error، shift
